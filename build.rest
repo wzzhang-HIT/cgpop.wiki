@@ -1,0 +1,51 @@
+=======
+Build
+=======
+
+Build Dependencies
+====================
+
+1. build libhdf5
+
+   download hdf5_ source code and install it into $HOME/usr.
+
+   add ``export HDF5_DIR=$HOME/usr`` into .bashrc
+
+   .. _hdf5: http://www.hdfgroup.org/ftp/HDF5/releases/hdf5-1.8.14/src/hdf5-1.8.14.tar.gz
+
+1. build netcdf-fortran by hand
+
+   infact, if you use ubuntu, you can try official package ``libnetcdf-dev``
+   and ``libnetcdff5``.
+
+   but somethimes you really need build netcdf-fortran package by hand. because
+   it depend gfortran version.
+
+   download source from `netcdf-fortran-4.2`_
+
+   build it with:
+
+   .. code:: bash
+
+      ./configure --prefix=$HOME/usr
+      make
+      make install
+
+   .. _netcdf-fortran-4.2: https://www.unidata.ucar.edu/downloads/netcdf/ftp/netcdf-fortran-4.2.tar.gz
+
+2. build netcdf-c by hand
+
+   download source form `netcdf-4.2.0`_  
+
+   build it according to `this page`_
+   .. code:: bash
+
+      ./configure --prefix=$HOME/usr --disable-doxygen --enable-netcdf-4 \ 
+         CPPFLAGS="-I$HDF5_DIR/include" LDFLAGS="-L$HDF5_DIR/lib"
+      make
+      make install
+   
+   finally add ``export NETCDF_DIR=$HOME/usr`` into your .bashrc
+
+   .. _this page: https://code.google.com/p/mdanalysis/wiki/netcdf#Compiling_on_Ubuntu_10.04_Lucid_Lynx
+   .. _netcdf-4.2.0: ftp://ftp.unidata.ucar.edu/pub/netcdf/netcdf-4.2.0.tar.gz
