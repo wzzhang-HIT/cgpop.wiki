@@ -1,0 +1,30 @@
+===========
+experiment
+===========
+
+exp on cluster
+===============
+
+mostly reference to ``doc/cgpop-v1.0-tech-report.pdf``.
+
+in briefly run ``buildscripts.***``, the result would in ``run`` dir.
+
+another script
+===============
+
+since ``buildscripts.***`` use switch case heavily, not clear, uneasy to
+understand. so we provide another experiment script ``deply.sh`` and
+``deply.template.sh``
+
+deply.sh would replace variables in deply.template.sh and put them to properly
+position. then call ``qsub`` to dispatch script to cluster.
+
+predicate script
+=================
+
+only available when use llvm-pred branch
+
+1.  using ``inst-timing`` in ``llvm-prof`` project to get machine parameter.
+2.  using a special ``deply.macro.sh`` to run on single machine, get block
+    counter profiling file.
+3.  using ``llvm-prof -timing=irinst`` mode to get final predicate timing.
