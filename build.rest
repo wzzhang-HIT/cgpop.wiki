@@ -38,14 +38,35 @@ Build Dependencies
    download source form `netcdf-4.2.0`_  
 
    build it according to `this page`_
+
    .. code:: bash
 
       ./configure --prefix=$HOME/usr --disable-doxygen --enable-netcdf-4 \ 
          CPPFLAGS="-I$HDF5_DIR/include" LDFLAGS="-L$HDF5_DIR/lib"
       make
       make install
-   
+
    finally add ``export NETCDF_DIR=$HOME/usr`` into your .bashrc
 
    .. _this page: https://code.google.com/p/mdanalysis/wiki/netcdf#Compiling_on_Ubuntu_10.04_Lucid_Lynx
    .. _netcdf-4.2.0: ftp://ftp.unidata.ucar.edu/pub/netcdf/netcdf-4.2.0.tar.gz
+
+Build cgpop
+============
+
+you can find some description in README file, as well as
+``doc/cgpop-v1.0-tech-report.pdf``
+
+in briefly, we have our modifications on build.llvm in two branches -- master
+and llvm-pred, 
+
++-----------+---------------------------------------------------+
+|           |                   build.llvm                      |
++===========+===================================================+
+| master    | build cgpop with llvm-prof **EdgeProfiling**      |
++-----------+---------------------------------------------------+
+| llvm-pred | build cgpop with llvm-pred **PredBlockProfiling** |
+|           | and **MPIProfiling** and ReduceCode Pass          |
++-----------+---------------------------------------------------+
+
+
