@@ -60,13 +60,15 @@ you can find some description in README file, as well as
 in briefly, we have our modifications on build.llvm in two branches -- master
 and llvm-pred, 
 
-+-----------+---------------------------------------------------+
-|           |                   build.llvm                      |
-+===========+===================================================+
-| master    | build cgpop with llvm-prof **EdgeProfiling**      |
-+-----------+---------------------------------------------------+
-| llvm-pred | build cgpop with llvm-pred **PredBlockProfiling** |
-|           | and **MPIProfiling** and ReduceCode Pass          |
-+-----------+---------------------------------------------------+
++------------+---------------------------------------------------+
+| branch     |                   build.llvm                      |
++============+===================================================+
+| master     | build cgpop with llvm-prof **EdgeProfiling**      |
++------------+---------------------------------------------------+
+| llvm-pred  | build cgpop with llvm-pred **PredBlockProfiling** |
+|            | and **MPIProfiling** and ReduceCode Pass          |
++------------+---------------------------------------------------+
+| cgpop-pure | build cgpop with llvm opt -O1 without instrument  |
++------------+---------------------------------------------------+
 
 
